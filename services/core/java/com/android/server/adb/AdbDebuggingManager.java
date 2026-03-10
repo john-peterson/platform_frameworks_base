@@ -610,7 +610,9 @@ public class AdbDebuggingManager {
                 String action = intent.getAction();
                 // We only care about when wifi is disabled, and when there is a wifi network
                 // change.
-                if (WifiManager.WIFI_STATE_CHANGED_ACTION.equals(action)) {
+                // this will disconnect local connections also
+                if (false) {
+                // if (WifiManager.WIFI_STATE_CHANGED_ACTION.equals(action)) {
                     int state = intent.getIntExtra(
                             WifiManager.EXTRA_WIFI_STATE, WifiManager.WIFI_STATE_DISABLED);
                     if (state == WifiManager.WIFI_STATE_DISABLED) {
